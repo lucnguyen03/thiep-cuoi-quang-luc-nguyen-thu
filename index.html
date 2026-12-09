@@ -2135,6 +2135,7 @@
         father: "Nguyễn Ngọc Lâm",
         mother: "Ngô Thị Mai Phương",
         address: "Tư gia Nhà Trai",
+        thanhHonAddress: "Số nhà 11, ngõ 15, đường Nguyễn Huy Tự, phường Thành Sen, tỉnh Hà Tĩnh",
         badgeClass: "badge-olive",
         sideLabel: "Nhà Trai"
       },
@@ -2147,6 +2148,7 @@
         bio: "Cô gái dịu dàng, yêu cái đẹp và luôn mang đến nụ cười rạng rỡ như ánh nắng ban mai cho những người xung quanh.",
         father: "Nguyễn Văn Mai",
         mother: "Nguyễn Thị Thái",
+        thanhHonAddress: "Tư gia Nhà Gái",
         address: "Ngách 7, ngõ 94, Đường Mai Thúc Loan, Phường Thành Sen, Tỉnh Hà Tĩnh",
         badgeClass: "badge-blush",
         sideLabel: "Nhà Gái"
@@ -2427,7 +2429,7 @@
           <div class="parents-box">
             <p>Ông: <strong>${p.father}</strong></p>
             <p>Bà: <strong>${p.mother}</strong></p>
-            <p class="parents-addr">${p.address}</p>
+            <p class="parents-addr">${ev.isVuQuy ? p.address : p.thanhHonAddress}</p>
           </div>
         </div>
       `).join("");

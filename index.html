@@ -1919,12 +1919,6 @@
           <p style="font-size:13px;color:var(--text-soft);margin-top:6px;">Chạm vào từng bức ảnh để xem toàn màn hình</p>
         </div>
         <div id="gallery-grid" class="gallery-grid reveal"></div>
-        <div style="text-align:center;margin-top:22px;">
-          <label class="btn btn-ivory" style="cursor:pointer;font-size:12.5px;padding:9px 18px;">
-            <span>📂 Chọn ảnh gốc HD trên máy để xem thử</span>
-            <input id="album-file-input" type="file" accept="image/*" multiple style="display:none;" />
-          </label>
-        </div>
       </div>
     </section>
 
@@ -2820,21 +2814,6 @@
           <img src="${src}" data-try="0" onload="smoothThumbnailImg(this, 360)" onerror="handleImgFallback(this, 'https://placehold.co/600x800/F4C2D3/3B4427?text=Anh+Cuoi+${i + 1}')" alt="Ảnh cưới ${i + 1}" />
         </div>
       `).join("");
-    }
-
-    const albumFileInput = document.getElementById("album-file-input");
-    if (albumFileInput) {
-      albumFileInput.addEventListener("change", (e) => {
-        const files = Array.from(e.target.files || []);
-        if (!files.length) return;
-        const urls = files.map(f => URL.createObjectURL(f));
-        GALLERY_IMAGES.splice(0, GALLERY_IMAGES.length, ...urls);
-        if (urls[0]) COUPLE_DATA.groom.photo = urls[0];
-        if (urls[1]) COUPLE_DATA.bride.photo = urls[1];
-        renderGallery();
-        applyVersion(currentVersion);
-        showToast(`Đã nạp ${files.length} ảnh gốc HD!`);
-      });
     }
 
     function getFullResSrc(idx) {
